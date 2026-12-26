@@ -1,0 +1,56 @@
+{
+  "name": "@grully/i18n-rmu",
+  "module": "dist/index.js",
+  "main": "dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "version": "1.0.0",
+  "types": "dist/index.d.ts",
+  "type": "module",
+  "files": [
+    "dist/**/*"
+  ],
+  "keywords": [
+    "grully",
+    "grammy",
+    "telegram-bot",
+    "i18n",
+    "rmu",
+    "rulmarkup"
+  ],
+  "description": "Rul MarkUp (RMU) plugin for @grully/i18n",
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "@types/node": "^25.9.13",
+    "bun-dts": "^0.1.70"
+  },
+  "peerDependencies": {
+    "@grully/i18n": "^2.0.0"
+  },
+  "dependencies": {
+    "@rulmarkup/core": "^1.0.0"
+  },
+  "scripts": {
+    "build": "bun run src/lib/build.ts",
+    "prepublishOnly": "bun run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rul991/grully-i18n-rmu.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "homepage": "https://github.com/Rul991/grully-i18n-rmu#readme",
+  "bugs": {
+    "url": "https://github.com/Rul991/grully-i18n-rmu/issues"
+  }
+}
