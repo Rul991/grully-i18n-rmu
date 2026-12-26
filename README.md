@@ -111,9 +111,9 @@ When `root` is not set, imports starting with `/` resolve from the `folder` pass
 
 `@grully/i18n` uses a synchronous `ctx.t()` API, so this plugin uses `compileFileSync()` and `renderSync()`. Templates with top-level `await` throw RMU's `async-template` error.
 
-Compile errors do not stop the bot from starting. In cache mode, `@grully/i18n` captures the error while initializing the middleware and rethrows it when that key is rendered, so the normal fallback and `onError` handling can run. In dev mode, errors happen directly during `renderSync()`.
+Compile errors do not stop the bot from starting. In cache mode, `@grully/i18n` catches compile errors during middleware initialization, passes them to `onError` with `phase: "compile"`, and leaves that locale entry out of the cache so fallback can run. In dev mode, errors happen during `renderSync()` and are passed to `onError` with `phase: "render"`.
 
-When a template fails to render, `@grully/i18n` falls back to `defaultLocale`. If both fail, `onError` receives the RMU error and `ctx.t()` returns the `{{ key }}` placeholder.
+When a template fails to render, `@grully/i18n` falls back to `defaultLocale`. If both fail, `onError` receives the RMU error and `ctx.t()` returns the `{{ key }}` placeholder. Missing translations after fallback are also reported with `phase: "missing"`.
 
 ## Related packages
 
